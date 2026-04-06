@@ -1,0 +1,29 @@
+squad_code: "credito-corporativo"
+purpose: "Monitorar semanalmente Valor Econômico, Infomoney, ANBIMA, Banco Central e CVM em busca de notícias sobre crédito, FIDCs, fundos de investimento, taxas e regulações. A partir das notícias, produzir 3 carrosséis por semana para LinkedIn ajudando CFOs e donos de empresas a se prepararem para acessar crédito."
+domain: "mixed"
+
+company:
+  name: "AvereXpanse"
+  tone: "Consultivo, direto, educativo. Sem jargão excessivo. Autoridade sem arrogância."
+  products: "Consultoria independente de crédito corporativo. Levantou mais de R$ 200 milhões para clientes nos últimos 12 meses."
+
+language: "Português (Brasil)"
+
+context:
+  audience: "CFO e dono de empresa de médio porte (faturamento entre R$ 5M e R$ 50M/ano) que quer acessar crédito junto a FIDCs, fundos, bancos e corretoras"
+  platforms: "LinkedIn (carrossel de documento)"
+  tone: "Consultivo, educativo e direto ao ponto"
+  sources: "Valor Econômico, Infomoney, ANBIMA, Banco Central, CVM"
+  output_format: "Carrossel LinkedIn (10-15 slides, formato PDF)"
+  frequency: "3 por semana"
+  focus: "Preparação para acesso a crédito: documentação, tese de crédito, como apresentar a FIDCs e fundos"
+
+tools_needed:
+  - web_search
+  - web_fetch
+
+investigation:
+  enabled: false
+
+target_formats:
+  - linkedin-post

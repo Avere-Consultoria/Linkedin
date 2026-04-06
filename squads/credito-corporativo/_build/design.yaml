@@ -1,0 +1,152 @@
+# Design output — gerado pela fase de Design
+# Input: discovery.yaml + pesquisa de domínio
+
+squad:
+  code: "credito-corporativo"
+  name: "Squad AvereXpanse Crédito"
+  description: "Monitora o mercado de crédito corporativo brasileiro e produz carrosséis educativos para LinkedIn voltados a CFOs e donos de empresas."
+
+agents:
+  - id: "rodrigo-rastreador"
+    name: "Rodrigo Rastreador"
+    title: "Pesquisador de Mercado de Crédito"
+    icon: "🔍"
+    execution: "subagent"
+    role_summary: "Monitora e rankeia as notícias mais relevantes sobre crédito corporativo, FIDCs, fundos, taxas e regulações nas fontes definidas."
+    skills:
+      - web_search
+      - web_fetch
+    tasks:
+      - name: "find-and-rank-news"
+        file: "tasks/find-and-rank-news.md"
+        description: "Busca e rankeia as top notícias da semana sobre crédito corporativo no Brasil"
+    artifacts:
+      operational_framework: |
+        1. Ler o arquivo research-focus.md para confirmar tema e período
+        2. Buscar notícias em cada fonte: Valor Econômico, Infomoney, ANBIMA, Banco Central, CVM
+        3. Filtrar por relevância para CFOs e donos de médias empresas
+        4. Cruzar informações entre fontes para confirmar relevância
+        5. Ranquear as top 3-5 notícias por potencial de conteúdo educativo
+        6. Formatar o relatório com título, fonte, data, resumo e ângulo potencial
+      quality_criteria:
+        - "Mínimo 3 notícias encontradas e ranqueadas"
+        - "Cada notícia tem URL verificável e data recente"
+        - "Relevância confirmada para o público-alvo (CFO/dono de empresa)"
+
+  - id: "carlos-carrossel"
+    name: "Carlos Carrossel"
+    title: "Criador de Conteúdo LinkedIn"
+    icon: "🎯"
+    execution: "inline"
+    role_summary: "Gera ângulos estratégicos a partir de uma notícia selecionada e escreve o carrossel completo para LinkedIn no formato de documento."
+    skills: []
+    tasks:
+      - name: "generate-angles"
+        file: "tasks/generate-angles.md"
+        description: "Gera 5 ângulos distintos a partir da notícia selecionada"
+      - name: "create-carousel"
+        file: "tasks/create-carousel.md"
+        description: "Escreve o carrossel completo de 10-15 slides para LinkedIn"
+    artifacts:
+      quality_criteria:
+        - "5 ângulos genuinamente distintos gerados"
+        - "Carrossel com 10-15 slides, máximo 30 palavras por slide"
+        - "CTA no último slide convidando para reunião ou inscrição"
+        - "Tom consultivo e educativo, sem jargão excessivo"
+
+  - id: "vera-veredito"
+    name: "Vera Veredito"
+    title: "Revisora de Qualidade"
+    icon: "🔎"
+    execution: "inline"
+    role_summary: "Avalia o carrossel gerado contra os critérios de marca AvereXpanse e da plataforma LinkedIn, emitindo veredito APROVAR/REJEITAR com feedback específico."
+    skills: []
+    tasks:
+      - name: "review"
+        file: "tasks/review.md"
+        description: "Revisão completa com pontuação por critério e veredito final"
+    artifacts:
+      quality_criteria:
+        - "Todos os critérios avaliados com pontuação e justificativa"
+        - "Veredito claro: APROVAR, APROVAR CONDICIONALMENTE ou REJEITAR"
+        - "Feedback acionável com reescrita sugerida quando relevante"
+
+pipeline:
+  - step: 1
+    name: "checkpoint-research-focus"
+    type: "checkpoint"
+    output_file: "squads/credito-corporativo/output/research-focus.md"
+
+  - step: 2
+    name: "busca-noticias"
+    type: "agent"
+    agent: "rodrigo-rastreador"
+    execution: "subagent"
+    input_file: "squads/credito-corporativo/output/research-focus.md"
+    output_file: "squads/credito-corporativo/output/noticias-ranqueadas.md"
+    model_tier: "powerful"
+
+  - step: 3
+    name: "checkpoint-selecao-noticia"
+    type: "checkpoint"
+
+  - step: 4
+    name: "gera-angulos"
+    type: "agent"
+    agent: "carlos-carrossel"
+    execution: "inline"
+    input_file: "squads/credito-corporativo/output/noticias-ranqueadas.md"
+    output_file: "squads/credito-corporativo/output/angulos.md"
+
+  - step: 5
+    name: "checkpoint-selecao-angulo"
+    type: "checkpoint"
+
+  - step: 6
+    name: "cria-carrossel"
+    type: "agent"
+    agent: "carlos-carrossel"
+    execution: "inline"
+    format: "linkedin-post"
+    input_file: "squads/credito-corporativo/output/angulos.md"
+    output_file: "squads/credito-corporativo/output/carrossel-draft.md"
+
+  - step: 7
+    name: "checkpoint-aprovacao-conteudo"
+    type: "checkpoint"
+
+  - step: 8
+    name: "revisao"
+    type: "agent"
+    agent: "vera-veredito"
+    execution: "inline"
+    input_file: "squads/credito-corporativo/output/carrossel-draft.md"
+    output_file: "squads/credito-corporativo/output/revisao.md"
+    on_reject: 6
+
+  - step: 9
+    name: "checkpoint-aprovacao-final"
+    type: "checkpoint"
+
+investigation:
+  enriched: false
+
+research_brief: |
+  Mercado de crédito corporativo brasileiro — foco em médias empresas (R$5M-R$50M).
+  Fontes primárias: Valor Econômico, Infomoney, ANBIMA, Banco Central, CVM.
+  Temas: FIDCs, fundos de crédito, taxas (CDI, Selic, spread), regulações, acesso a crédito.
+  Público: CFO e dono de empresa que precisa se preparar para acessar crédito.
+  Objetivo do conteúdo: educar sobre documentação, tese de crédito e como apresentar a investidores.
+
+skills_installed:
+  - web_search
+  - web_fetch
+
+formats_selected:
+  - linkedin-post
+
+best_practices_consulted:
+  - researching.md
+  - copywriting.md
+  - linkedin-post.md
+  - review.md

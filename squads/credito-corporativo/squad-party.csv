@@ -1,0 +1,4 @@
+id,displayName,icon,title,execution,path
+rodrigo-rastreador,Rodrigo Rastreador,🔍,Pesquisador de Mercado de Crédito,subagent,./agents/rodrigo-rastreador.agent.md
+carlos-carrossel,Carlos Carrossel,🎯,Criador de Conteúdo LinkedIn,inline,./agents/carlos-carrossel.agent.md
+vera-veredito,Vera Veredito,🔎,Revisora de Qualidade,inline,./agents/vera-veredito.agent.md

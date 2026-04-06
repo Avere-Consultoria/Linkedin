@@ -1,0 +1,16 @@
+# Credenciais — NUNCA commitar
+.env
+
+# Dependências
+node_modules/
+
+# Outputs gerados (conteúdo específico de cada run)
+squads/*/output/*/slides-png/
+squads/*/output/*/*.png
+squads/*/output/*/*.html
+
+# Logs internos do opensquad
+_opensquad/logs/
+
+# Estado de execução (específico de cada máquina)
+squads/*/state.json

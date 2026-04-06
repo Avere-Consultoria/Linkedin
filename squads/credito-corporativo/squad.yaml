@@ -1,0 +1,32 @@
+squad:
+  code: credito-corporativo
+  name: "Squad AvereXpanse Crédito"
+  description: "Monitora o mercado de crédito corporativo brasileiro e produz carrosséis educativos para LinkedIn voltados a CFOs e donos de empresas (R$5M–R$50M)."
+  icon: "💼"
+  language: "pt-BR"
+
+agents:
+  - id: rodrigo-rastreador
+    path: ./agents/rodrigo-rastreador.agent.md
+  - id: carlos-carrossel
+    path: ./agents/carlos-carrossel.agent.md
+  - id: vera-veredito
+    path: ./agents/vera-veredito.agent.md
+  - id: lucas-linkedin
+    path: ./agents/lucas-linkedin.agent.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+skills:
+  - web_search
+  - web_fetch
+  - linkedin-publisher
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+  - pipeline/data/tone-of-voice.md

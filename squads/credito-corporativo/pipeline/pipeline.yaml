@@ -1,0 +1,75 @@
+pipeline:
+  squad: credito-corporativo
+  version: "1.0"
+  description: "Pipeline news-based: pesquisa → seleção → ângulos → carrossel → revisão → publicação LinkedIn"
+
+  steps:
+    - id: step-01-research-focus
+      file: steps/step-01-research-focus.md
+      type: checkpoint
+
+    - id: step-02-busca-noticias
+      file: steps/step-02-busca-noticias.md
+      type: agent
+      agent: rodrigo-rastreador
+      execution: subagent
+
+    - id: step-03-selecao-noticia
+      file: steps/step-03-selecao-noticia.md
+      type: checkpoint
+
+    - id: step-04-gera-angulos
+      file: steps/step-04-gera-angulos.md
+      type: agent
+      agent: carlos-carrossel
+      execution: inline
+
+    - id: step-05-selecao-angulo
+      file: steps/step-05-selecao-angulo.md
+      type: checkpoint
+
+    - id: step-06-cria-carrossel
+      file: steps/step-06-cria-carrossel.md
+      type: agent
+      agent: carlos-carrossel
+      execution: inline
+      format: linkedin-post
+
+    - id: step-07-aprovacao-conteudo
+      file: steps/step-07-aprovacao-conteudo.md
+      type: checkpoint
+
+    - id: step-08-revisao
+      file: steps/step-08-revisao.md
+      type: agent
+      agent: vera-veredito
+      execution: inline
+      on_reject: step-06-cria-carrossel
+
+    - id: step-09-aprovacao-final
+      file: steps/step-09-aprovacao-final.md
+      type: checkpoint
+
+    - id: step-10-gera-imagens
+      file: steps/step-10-gera-imagens.md
+      type: agent
+      agent: carlos-carrossel
+      execution: inline
+
+    - id: step-11-checkpoint-publicacao
+      file: steps/step-11-checkpoint-publicacao.md
+      type: checkpoint
+
+    - id: step-12-publica-linkedin
+      file: steps/step-12-publica-linkedin.md
+      type: agent
+      agent: lucas-linkedin
+      execution: inline
+
+  checkpoints:
+    - step-01-research-focus
+    - step-03-selecao-noticia
+    - step-05-selecao-angulo
+    - step-07-aprovacao-conteudo
+    - step-09-aprovacao-final
+    - step-11-checkpoint-publicacao

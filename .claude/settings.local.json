@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.infomoney.com.br)",
+      "WebFetch(domain:brazileconomy.com.br)",
+      "WebFetch(domain:www.anbima.com.br)",
+      "WebFetch(domain:www.bcb.gov.br)",
+      "WebFetch(domain:cmsarquivos.febraban.org.br)",
+      "WebFetch(domain:www.poder360.com.br)",
+      "WebFetch(domain:agenciabrasil.ebc.com.br)",
+      "mcp__claude_ai_Firecrawl__firecrawl_scrape",
+      "WebFetch(domain:monitormercantil.com.br)",
+      "WebFetch(domain:bmcnews.com.br)",
+      "WebFetch(domain:neofeed.com.br)",
+      "WebFetch(domain:www.fzadv.com.br)",
+      "WebFetch(domain:www.cnnbrasil.com.br)",
+      "WebFetch(domain:oespecialista.safra.com.br)"
+    ]
+  }
+}
