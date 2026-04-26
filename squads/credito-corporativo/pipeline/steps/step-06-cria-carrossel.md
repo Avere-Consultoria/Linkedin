@@ -11,7 +11,7 @@ outputFile: squads/credito-corporativo/output/carrossel-draft.md
 ## Context Loading
 
 Carregar esses arquivos antes de executar:
-- `squads/credito-corporativo/output/{run_id}/angulos.md` — ângulos gerados e o ângulo selecionado pelo usuário
+- `squads/credito-corporativo/output/{run_id}/selected-context.md` — notícia e ângulo selecionados pelo usuário nos checkpoints anteriores
 - `squads/credito-corporativo/pipeline/data/tone-of-voice.md` — os 6 tons disponíveis (apresentar ao usuário antes de escrever)
 - `squads/credito-corporativo/pipeline/data/domain-framework.md` — estrutura do carrossel e do domínio
 - `squads/credito-corporativo/pipeline/data/output-examples.md` — exemplos de carrosséis aprovados

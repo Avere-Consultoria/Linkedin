@@ -10,9 +10,8 @@ outputFile: squads/credito-corporativo/output/angulos.md
 ## Context Loading
 
 Carregar esses arquivos antes de executar:
-- `squads/credito-corporativo/output/{run_id}/noticias-ranqueadas.md` — relatório completo com a notícia selecionada pelo usuário
+- `squads/credito-corporativo/output/{run_id}/selected-noticia.md` — dados da notícia selecionada pelo usuário no checkpoint anterior
 - `squads/credito-corporativo/pipeline/data/domain-framework.md` — tipos de ângulo disponíveis e estrutura do domínio
-- `squads/credito-corporativo/pipeline/data/output-examples.md` — exemplos de carrosséis aprovados para referência de qualidade
 - `_opensquad/_memory/company.md` — contexto e tom de voz da AvereXpanse
 
 ## Instructions

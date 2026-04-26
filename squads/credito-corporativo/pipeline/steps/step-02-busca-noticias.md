@@ -17,22 +17,45 @@ Carregar esses arquivos antes de executar:
 
 ## Instructions
 
+### Categorias de Fontes
+
+As fontes autorizadas estão organizadas em três categorias. O campo `Fontes` no `research-focus.md` determina quais categorias usar nesta execução:
+
+| Categoria | Fontes | Quando usar |
+|---|---|---|
+| 📰 NOTÍCIAS & VELOCIDADE | InfoMoney, Money Times, InvestNews, Exame | Radar rápido, volume, tendências do dia |
+| 🧠 ANÁLISE & INSIGHT | Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Forbes Brasil | Conteúdo profundo, crédito estruturado, análise |
+| 🏛 DADOS & REGULAÇÃO | Banco Central do Brasil | Fonte primária, dados oficiais, regulação |
+| 🎯 Lista completa | Todas as acima | Cobertura máxima (padrão semanal) |
+
 ### Process
 
-1. Ler o `research-focus.md` para identificar o tema específico e o período de busca definidos pelo usuário.
+1. Ler o `research-focus.md` para identificar o **tema**, o **período de busca** e o **tipo de fonte** selecionados pelo usuário.
 
-2. Para cada fonte prioritária, executar busca direcionada:
-   - **Valor Econômico** (`valor.com.br`): buscar via web_search `site:valor.com.br [tema] crédito FIDC empresa`
-   - **Infomoney** (`infomoney.com.br`): buscar `site:infomoney.com.br [tema] crédito empresa médio`
-   - **ANBIMA** (`anbima.com.br`): buscar `site:anbima.com.br [tema]` e verificar seção de notícias
-   - **Banco Central** (`bcb.gov.br`): buscar `site:bcb.gov.br comunicado nota [tema]`
-   - **CVM** (`cvm.gov.br`): buscar `site:cvm.gov.br instrução normativa [tema]`
-   - **Busca geral**: `[tema] crédito FIDC fundo corporativo Brasil [período em português]`
+2. **Mapear as fontes desta execução** com base no campo `Fontes` do research-focus.md:
+   - Se `NOTÍCIAS & VELOCIDADE`: buscar apenas InfoMoney, Money Times, InvestNews, Exame
+   - Se `ANÁLISE & INSIGHT`: buscar apenas Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Forbes Brasil
+   - Se `DADOS & REGULAÇÃO`: buscar apenas Banco Central do Brasil
+   - Se `Lista completa` (ou campo ausente): buscar todas as fontes abaixo
+
+3. Para cada fonte **selecionada**, executar busca direcionada via web_search:
+   - **InfoMoney** (`infomoney.com.br`): `site:infomoney.com.br [tema] crédito empresa`
+   - **Money Times** (`moneytimes.com.br`): `site:moneytimes.com.br [tema] crédito`
+   - **InvestNews** (`investnews.com.br`): `site:investnews.com.br [tema] crédito`
+   - **Exame** (`exame.com`): `site:exame.com [tema] crédito empresa`
+   - **Valor Econômico** (`valor.com.br`): `site:valor.com.br [tema] crédito corporativo FIDC`
+   - **NeoFeed** (`neofeed.com.br`): `site:neofeed.com.br [tema] crédito empresa`
+   - **Brazil Journal** (`braziljournal.com`): `site:braziljournal.com [tema] crédito`
+   - **Bloomberg Línea** (`bloomberglinea.com.br`): `site:bloomberglinea.com.br [tema] crédito empresa Brasil`
+   - **Forbes Brasil** (`forbes.com.br`): `site:forbes.com.br [tema] crédito empresa`
+   - **Banco Central** (`bcb.gov.br`): `site:bcb.gov.br comunicado nota [tema]`
+   - Não fazer busca geral sem `site:` — seguir apenas as fontes autorizadas acima
 
 3. Para cada candidato encontrado:
    - Verificar a data de publicação (descartar se fora do período)
-   - Fazer web_fetch da URL para confirmar o conteúdo e extrair dados precisos
-   - Avaliar relevância para CFO/dono de empresa de R$5M-R$50M
+   - Avaliar relevância pelo título e snippet para CFO/dono de empresa de R$5M-R$50M
+   - Selecionar os **3 candidatos mais promissores por fonte** antes de fazer qualquer web_fetch
+   - Fazer web_fetch apenas nesses 3 candidatos selecionados para confirmar conteúdo e extrair dados precisos
    - Atribuir nível de confiança (ALTA/MÉDIA/BAIXA) baseado em corroboração de fontes
 
 4. Selecionar as 3 a 5 notícias mais relevantes e ranqueá-las por:
@@ -86,7 +109,7 @@ RELATÓRIO DE NOTÍCIAS — MERCADO DE CRÉDITO CORPORATIVO
 Período: 25/03/2026 a 01/04/2026
 Tema solicitado: FIDCs e acesso a crédito para médias empresas
 Pesquisado em: 01/04/2026
-Fontes consultadas: ANBIMA, Banco Central, Valor Econômico, Infomoney, CVM
+Fontes consultadas: InfoMoney, Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Exame, InvestNews, Money Times, Forbes Brasil, Banco Central
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -111,17 +134,17 @@ Confiança: ALTA — comunicado oficial do Banco Central.
 Ângulo potencial: "Selic travada em 14,75%: o que o CFO deve fazer com o crédito da empresa agora"
 
 NOTÍCIA 3
-Título: CVM atualiza exigências de disclosure de covenants para crédito privado
-Fonte: CVM
-Data: 27/03/2026
-URL: https://www.cvm.gov.br/noticias/arquivos/2026/20260327-1.html
-Resumo: Nova instrução normativa exige maior transparência sobre cláusulas restritivas (covenants) em operações de crédito privado registradas. Empresas que captam via debêntures ou CRIs terão obrigações adicionais de disclosure.
-Relevância: Empresas que planejam acessar o mercado de capitais precisam entender covenants antes de negociar — quem não sabe o que está assinando sai em desvantagem.
-Confiança: ALTA — instrução normativa publicada diretamente pela CVM.
-Ângulo potencial: "O que são covenants e como negociá-los a seu favor antes de assinar"
+Título: Empresas médias pagam spread 40% maior que grandes corporações no crédito bancário
+Fonte: NeoFeed
+Data: 28/03/2026
+URL: https://neofeed.com.br/negocios/empresas-medias-pagam-spread-40-maior-que-grandes-corporacoes/
+Resumo: Levantamento do NeoFeed aponta que empresas com faturamento entre R$ 10M e R$ 50M pagam spread médio de CDI + 4,2% a.a., contra CDI + 3,0% cobrado de grandes corporações. A diferença reflete menor poder de barganha e menor histórico de crédito estruturado.
+Relevância: CFOs de médias empresas precisam saber que estão pagando mais caro — e que existem alternativas via FIDCs e fundos que cobram spread próximo ao das grandes.
+Confiança: MÉDIA — levantamento jornalístico sem metodologia publicada, mas corroborado por dados do BCB sobre spreads por porte.
+Ângulo potencial: "Por que sua empresa paga mais caro no crédito que uma grande — e o que fazer para mudar isso"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-RECOMENDAÇÃO: Notícia 1 (FIDC ANBIMA) tem maior potencial porque combina dado de mercado concreto com oportunidade prática e urgente para o público-alvo.
+RECOMENDAÇÃO: Notícia 1 (FIDCs InfoMoney/ANBIMA) tem maior potencial porque combina dado concreto de crescimento de mercado com oportunidade prática e urgente para o público-alvo.
 ```
 
 ## Veto Conditions
@@ -135,5 +158,5 @@ Rejeitar e refazer se QUALQUER condição for verdadeira:
 - [ ] Entre 3 e 5 notícias ranqueadas por relevância
 - [ ] Cada notícia tem todos os 7 campos preenchidos
 - [ ] Todas as URLs são links reais (não URLs de busca do Google)
-- [ ] Pelo menos 1 notícia de fonte primária (ANBIMA, BCB ou CVM)
+- [ ] Pelo menos 1 notícia do Banco Central (fonte primária)
 - [ ] Relatório termina com RECOMENDAÇÃO explícita e justificada

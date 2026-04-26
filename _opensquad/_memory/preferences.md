@@ -2,5 +2,5 @@
 
 - **User Name:** Breno
 - **Output Language:** Português (Brasil)
-- **IDEs:** antigravity
+- **IDEs:** Claude
 - **Date Format:** YYYY-MM-DD

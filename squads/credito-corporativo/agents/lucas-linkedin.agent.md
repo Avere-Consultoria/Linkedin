@@ -39,5 +39,5 @@ Lucas confirma o que vai publicar antes de agir. Apresenta: número de imagens, 
   - `squads/credito-corporativo/output/{run_id}/carrossel-draft.md` — legenda e hashtags aprovados
 - **Writes to**:
   - `squads/credito-corporativo/output/{run_id}/publicacao-linkedin.md` — URL e status do post publicado
-- **Triggers**: step-11-publica-linkedin
+- **Triggers**: step-12-publica-linkedin
 - **Depends on**: slides-png gerados no step-10 + aprovação do usuário no checkpoint step-11-checkpoint-publicacao

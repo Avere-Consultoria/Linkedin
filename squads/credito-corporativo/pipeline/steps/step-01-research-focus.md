@@ -9,29 +9,43 @@ Bem-vindo ao **Squad AvereXpanse Crédito** 💼
 
 Este squad monitora as principais fontes do mercado financeiro brasileiro e produz carrosséis educativos para LinkedIn voltados a CFOs e donos de empresas de médio porte.
 
-**Fontes monitoradas:** Valor Econômico, Infomoney, ANBIMA, Banco Central e CVM
-
-Antes de iniciar, preciso de duas informações para orientar a pesquisa de hoje:
+Antes de iniciar, preciso de três informações para orientar a pesquisa de hoje:
 
 ---
 
-**Qual o foco específico desta pesquisa?**
+**1. Qual o período de busca?**
 
-Pode ser um tema geral ou algo específico que você quer explorar esta semana.
+1. Últimas 24 horas
+2. Últimos 7 dias (recomendado para carrosséis semanais)
+3. Últimos 15 dias
+4. Sem restrição de tempo (evergreen — temas atemporais)
+
+---
+
+**2. Qual o foco específico desta pesquisa?**
+
+Pode ser um tema ou deixar em aberto para o Rodrigo buscar o mais relevante do período.
 
 Exemplos:
 - "FIDCs e alternativas ao crédito bancário"
 - "Impacto da Selic alta no custo de crédito das empresas"
-- "Novas regulações da CVM para crédito privado"
-- "Sem foco específico — pesquisar o que há de mais relevante esta semana"
-
-Digite o tema:
+- "Crédito para PMEs e médias empresas"
+- "Sem foco específico — pesquisar o que há de mais relevante no período"
 
 ---
 
-**Qual o período de busca?**
+**3. Quais fontes o Rodrigo deve consultar?**
 
-1. Últimas 24 horas
-2. Últimos 7 dias (recomendado para carrosséis semanais)
-3. Últimos 14 dias
-4. Sem restrição de tempo (evergreen — temas atemporais)
+1. 📰 NOTÍCIAS & VELOCIDADE — radar rápido de mercado (busca mais ágil)
+   → InfoMoney, Money Times, InvestNews, Exame
+
+2. 🧠 ANÁLISE & INSIGHT — conteúdo qualificado e profundo
+   → Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Forbes Brasil
+
+3. 🏛 DADOS & REGULAÇÃO — fonte primária, base factual
+   → Banco Central do Brasil
+
+4. 🎯 Lista completa (recomendado para carrosséis semanais)
+   → Todas as fontes acima combinadas
+
+Responda com os números das três perguntas (ex: "1- Últimos 7 dias / 2- Sem foco / 3- Lista completa"):

@@ -19,7 +19,7 @@ import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LI_BASE = 'https://api.linkedin.com/rest';
-const LI_V = '202504';
+const LI_V = '202601';
 
 // ── Helpers ───────────────────────────────────────────────────
 

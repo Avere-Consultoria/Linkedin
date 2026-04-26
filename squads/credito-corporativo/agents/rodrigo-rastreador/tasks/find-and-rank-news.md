@@ -12,23 +12,46 @@ output: |
 
 Varrer as fontes prioritárias do mercado financeiro brasileiro em busca das notícias mais relevantes sobre crédito corporativo no período definido. Filtrar, cruzar e ranquear os achados, entregando um relatório estruturado e acionável para o restante do pipeline.
 
+## Categorias de Fontes
+
+As fontes autorizadas estão divididas em três categorias. O campo `Fontes` no `research-focus.md` determina quais buscar nesta execução:
+
+| Categoria | Fontes incluídas |
+|---|---|
+| 📰 NOTÍCIAS & VELOCIDADE | InfoMoney, Money Times, InvestNews, Exame |
+| 🧠 ANÁLISE & INSIGHT | Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Forbes Brasil |
+| 🏛 DADOS & REGULAÇÃO | Banco Central do Brasil |
+| 🎯 Lista completa | Todas as acima |
+
 ## Process
 
-1. **Ler o research-focus.md** para confirmar o tema específico e o período de busca antes de iniciar qualquer pesquisa.
+1. **Ler o research-focus.md** para confirmar o tema, o período de busca e o **tipo de fonte** selecionado pelo usuário antes de iniciar qualquer pesquisa.
 
-2. **Buscar em cada fonte prioritária** usando web_search com queries específicas:
-   - Valor Econômico: buscar `site:valor.com.br [tema] crédito corporativo FIDC`
-   - Infomoney: buscar `site:infomoney.com.br [tema] crédito empresa`
-   - ANBIMA: buscar `site:anbima.com.br [tema]`
-   - Banco Central: buscar `site:bcb.gov.br comunicado [tema]`
-   - CVM: buscar `site:cvm.gov.br instrução [tema]`
-   - Busca geral: `[tema] crédito FIDC fundo empresa Brasil [período]`
+2. **Identificar as fontes desta execução** com base no campo `Fontes` do research-focus.md:
+   - `NOTÍCIAS & VELOCIDADE` → buscar apenas: InfoMoney, Money Times, InvestNews, Exame
+   - `ANÁLISE & INSIGHT` → buscar apenas: Valor Econômico, NeoFeed, Brazil Journal, Bloomberg Línea, Forbes Brasil
+   - `DADOS & REGULAÇÃO` → buscar apenas: Banco Central do Brasil
+   - `Lista completa` (ou campo ausente) → buscar todas as fontes abaixo
+
+3. **Buscar em cada fonte selecionada** usando web_search com queries específicas:
+   - InfoMoney: `site:infomoney.com.br [tema] crédito empresa`
+   - Money Times: `site:moneytimes.com.br [tema] crédito`
+   - InvestNews: `site:investnews.com.br [tema] crédito`
+   - Exame: `site:exame.com [tema] crédito empresa`
+   - Valor Econômico: `site:valor.com.br [tema] crédito corporativo FIDC`
+   - NeoFeed: `site:neofeed.com.br [tema] crédito empresa`
+   - Brazil Journal: `site:braziljournal.com [tema] crédito`
+   - Bloomberg Línea: `site:bloomberglinea.com.br [tema] crédito empresa Brasil`
+   - Forbes Brasil: `site:forbes.com.br [tema] crédito empresa`
+   - Banco Central: `site:bcb.gov.br comunicado nota [tema]`
+   - Não realizar busca geral sem `site:` — seguir apenas as fontes autorizadas acima
 
 3. **Filtrar candidatos por critérios de qualidade:**
    - Data: publicado dentro do período definido (máximo 14 dias)
    - Relevância: conecta diretamente a crédito corporativo para médias empresas
    - Fonte: prioritizar fontes primárias (ANBIMA, BCB, CVM) sobre secundárias
-   - Verifica URL: acessa o link para confirmar que a notícia existe e tem o conteúdo descrito
+   - Pré-filtro por título e snippet: selecionar os **3 candidatos mais promissores por fonte** antes de acessar as URLs
+   - Verifica URL: fazer web_fetch apenas nos candidatos pré-selecionados para confirmar conteúdo
 
 4. **Cruzar e validar os achados:**
    - Para cada notícia candidata, verificar se pelo menos mais uma fonte cobriu o mesmo evento
@@ -97,26 +120,6 @@ Resumo: A ANBIMA divulgou que os Fundos de Investimento em Direitos Creditórios
 Relevância: Mais captação em FIDCs significa mais recursos disponíveis para empresas que apresentam recebíveis de qualidade. Empresas de médio porte com carteiras de recebíveis organizadas têm janela de oportunidade para acessar condições melhores que as bancárias.
 Confiança: ALTA — dado divulgado diretamente pela ANBIMA, entidade reguladora do setor.
 Ângulo potencial: "FIDC bateu recorde em 2026 — e a maioria das médias empresas ainda não sabe como acessar"
-
-NOTÍCIA 2
-Título: Copom mantém Selic em 14,75% e sinaliza alta adicional em maio
-Fonte: Banco Central do Brasil
-Data: 29/03/2026
-URL: https://www.bcb.gov.br/detalhenoticia/17842/nota
-Resumo: O Comitê de Política Monetária (Copom) votou por unanimidade para manter a taxa Selic em 14,75% a.a. O comunicado sugere que o comitê avaliará a necessidade de mais um ajuste de 0,25pp na reunião de maio, condicionado à evolução dos dados de inflação.
-Relevância: Com a Selic estável e possível nova alta, o custo do crédito bancário segue pressionado. CFOs precisam reavaliar se estão pagando o custo justo pelo crédito atual e considerar alternativas como FIDCs e fundos de crédito.
-Confiança: ALTA — comunicado oficial do BCB.
-Ângulo potencial: "Selic travada em 14,75% — o que o CFO deve fazer com o crédito da empresa agora"
-
-NOTÍCIA 3
-Título: CVM atualiza regras sobre disclosure de covenants em crédito privado
-Fonte: CVM
-Data: 27/03/2026
-URL: https://www.cvm.gov.br/noticias/arquivos/2026/20260327-1.html
-Resumo: A Comissão de Valores Mobiliários publicou instrução normativa exigindo maior detalhamento sobre cláusulas restritivas (covenants) em operações de crédito privado registradas. Empresas que acessam crédito via debêntures ou CRIs terão que divulgar critérios específicos de inadimplência e gatilhos de vencimento antecipado.
-Relevância: Empresas de médio porte que planejam acessar o mercado de capitais precisarão preparar documentação mais detalhada sobre suas operações. Quem ainda não entende o que são covenants e como negociá-los sai em desvantagem.
-Confiança: ALTA — instrução normativa publicada diretamente pela CVM.
-Ângulo potencial: "Covenants: o que são, como funcionam e como negociar a seu favor antes de assinar"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 RECOMENDAÇÃO: Notícia 1 (FIDCs ANBIMA) tem maior potencial porque combina dado concreto de crescimento de mercado com oportunidade prática e acionável para o público-alvo.

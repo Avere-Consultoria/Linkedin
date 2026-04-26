@@ -4,15 +4,39 @@
 
 Este brief orienta o Pesquisador a encontrar notícias relevantes sobre o mercado de crédito corporativo no Brasil, com foco em informações úteis para CFOs e donos de empresas de médio porte que desejam acessar crédito junto a FIDCs, fundos, bancos e corretoras.
 
-## Fontes Prioritárias
+## Fontes Autorizadas
 
-| Fonte | Tipo | Relevância | URL Base |
+As fontes estão organizadas em três categorias. O campo `Fontes` no `research-focus.md` determina quais categorias usar em cada execução.
+
+### 📰 NOTÍCIAS & VELOCIDADE — radar rápido de mercado
+*Usar quando o objetivo é captar tendências rápidas ou gerar conteúdo frequente.*
+
+| # | Fonte | Tipo | URL Base |
 |---|---|---|---|
-| Valor Econômico | Jornal especializado | 10/10 | valor.com.br |
-| Infomoney | Portal financeiro | 9/10 | infomoney.com.br |
-| ANBIMA | Entidade regulatória | 10/10 | anbima.com.br |
-| Banco Central do Brasil | Órgão regulador | 10/10 | bcb.gov.br |
-| CVM | Órgão regulador | 10/10 | cvm.gov.br |
+| 1 | InfoMoney | Portal financeiro (amplo, didático) | infomoney.com.br |
+| 2 | Money Times | Portal de mercado (atualização rápida) | moneytimes.com.br |
+| 3 | InvestNews | Portal financeiro didático (técnico + acessível) | investnews.com.br |
+| 4 | Exame | Revista de negócios (crédito empresarial, estratégia) | exame.com |
+
+### 🧠 ANÁLISE & INSIGHT — conteúdo qualificado e profundo
+*Usar quando o objetivo é entender o contexto, gerar conteúdo de alto nível ou analisar estruturas.*
+
+| # | Fonte | Tipo | URL Base |
+|---|---|---|---|
+| 5 | Valor Econômico | Jornal especializado (profundidade, crédito estruturado) | valor.com.br |
+| 6 | NeoFeed | Portal de negócios (crédito corporativo, M&A, insiders) | neofeed.com.br |
+| 7 | Brazil Journal | Jornal de negócios (alto nível editorial, direto) | braziljournal.com |
+| 8 | Bloomberg Línea | Portal financeiro regional (macro, juros, bancos) | bloomberglinea.com.br |
+| 9 | Forbes Brasil | Revista de negócios (estratégia, grandes empresas, capital) | forbes.com.br |
+
+### 🏛 DADOS & REGULAÇÃO — fonte primária, base factual
+*Usar quando o objetivo é validar informação, analisar tendência estrutural ou embasar com dados oficiais.*
+
+| # | Fonte | Tipo | URL Base |
+|---|---|---|---|
+| 10 | Banco Central do Brasil | Fonte primária — dados de crédito, juros, inadimplência, regulação | bcb.gov.br |
+
+**Instrução:** Buscar apenas nas fontes selecionadas usando `site:[url]` no web_search. Não realizar buscas gerais sem site específico.
 
 ## Temas de Interesse
 
@@ -36,9 +60,9 @@ Este brief orienta o Pesquisador a encontrar notícias relevantes sobre o mercad
 Uma notícia é relevante se atender a PELO MENOS um dos critérios:
 
 1. **Impacto direto no custo de crédito** para médias empresas
-2. **Mudança regulatória** que afeta acesso a FIDCs ou fundos
+2. **Mudança regulatória** que afeta acesso a FIDCs, fundos ou bancos
 3. **Nova estrutura ou produto** disponível para empresas captarem
-4. **Dado macro** que explica ou prevê condições de crédito (taxa Selic, spread, etc.)
+4. **Dado macro** que explica ou prevê condições de crédito (taxa Selic, spread, inadimplência, etc.)
 5. **Tendência de mercado** que o CFO precisa conhecer para tomar decisão de crédito
 
 ## Framework de Ranqueamento
